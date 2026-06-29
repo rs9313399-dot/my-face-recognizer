@@ -1,72 +1,99 @@
-👤 My Face Recognizer
+# My Face Recognizer
 
-A personalized face recognition system that detects only your face and marks everyone else as "Unknown" — built with Python and OpenCV.
+My Face Recognizer is a personalized face-recognition project that learns one user's face and marks other faces as unknown. It uses OpenCV's Haar Cascade detector and LBPH face recognizer.
 
-✨ Features
+## Highlights
 
+- Collects face samples from a webcam.
+- Trains an LBPH model on the collected face images.
+- Detects whether the live webcam face matches the trained user.
+- Shows green boxes for the recognized user and red boxes for unknown faces.
+- Saves recognized captures with timestamps.
+- Supports retraining from the live detection flow.
+- Designed as a beginner-friendly computer vision project.
 
+## Tech Stack
 
-🧠 Trains on your face using LBPH algorithm
+| Area | Tools |
+| --- | --- |
+| Language | Python |
+| Computer vision | OpenCV |
+| Recognition | LBPH Face Recognizer |
+| Data | Local image samples |
 
-🟢 Green box = Your face detected!
+## Project Structure
 
-🔴 Red box = Unknown person
+```text
+my-face-recognizer/
+├── collect_faces.py       # Capture training images from webcam
+├── train_and_detect.py    # Train/load the model and run recognition
+└── README.md
+```
 
-📸 Auto-captures only when YOUR face is detected
+## Getting Started
 
-🔔 Beep alert on detection
+### Prerequisites
 
-🔁 Retrain anytime by pressing R
+- Python 3.9+
+- Webcam access
 
+### Installation
 
-
-🖥️ How It Works
-
-collect\_faces.py  →  Captures 50 photos of your face
-
-train\_and\_detect.py  →  Trains model + runs live detection
-
-🛠️ Tech Stack
-
-ToolPurposePython 3.xCore languageOpenCVCamera, detection, drawingLBPH RecognizerFace recognition algorithmHaar CascadeFace localizationthreadingNon-blocking sound
-
-📦 Installation
-
-bashgit clone https://github.com/rs9313399-dot/my-face-recognizer.git
-
+```bash
+git clone https://github.com/rs9313399-dot/my-face-recognizer.git
 cd my-face-recognizer
+python -m venv .venv
+.venv\Scripts\activate
+pip install opencv-contrib-python numpy
+```
 
-pip install opencv-contrib-python
+For macOS/Linux:
 
-🚀 Usage
+```bash
+source .venv/bin/activate
+```
 
-Step 1 — Collect your face data (only once):
+## Usage
 
-bashpython collect\_faces.py
+### 1. Collect face samples
 
-Sit in front of camera, move your face slightly, smile — it captures 50 photos!
+```bash
+python collect_faces.py
+```
 
-Step 2 — Train and run:
+This creates local training images in:
 
-bashpython train\_and\_detect.py
+```text
+my_face_data/
+```
 
-⌨️ Controls
+### 2. Train and run recognition
 
-KeyActionQQuitSManual screenshotRRetrain model
+```bash
+python train_and_detect.py
+```
 
-📁 Output
+The script trains a model if one does not exist, then starts webcam recognition.
 
+## Controls
 
+| Key | Action |
+| --- | --- |
+| `Q` | Quit |
+| `S` | Save a manual capture |
+| `R` | Retrain the face model |
 
-my\_face\_data/ — your training photos
+## Output
 
-my\_face\_model.yml — trained model file
+- Training images: `my_face_data/`
+- Trained model: `my_face_model.yml`
+- Saved detections: `captured_faces/`
 
-captured\_faces/ — auto-saved detections
+## Privacy Note
 
+Face images and trained models are biometric data. Keep generated folders private and avoid committing personal face datasets to public repositories.
 
+## Author
 
-👨‍💻 Author
-
-rs9313399-dot — B.Tech CS Student
+Built by [Ratnesh Singh](https://github.com/rs9313399-dot).
 
